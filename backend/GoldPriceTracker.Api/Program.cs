@@ -1,17 +1,14 @@
-using GoldPriceTracker.Api.Services;
+using GoldPriceTracker.Api.Extensions;
+using GoldPriceTracker.Api.Middleware;
 
 const string AngularCorsPolicy = "Angular";
 
 var builder = WebApplication.CreateBuilder(args);
 
+// 1) Register services in the IoC container.
 builder.Services.AddControllers();
-builder.Services.AddSingleton<IGoldPriceService, InMemoryGoldPriceService>();
-
-// Allow the Angular app (ng serve on 4200, SSR build on 4000) to call this API.
-builder.Services.AddCors(options => options.AddPolicy(AngularCorsPolicy, policy => policy
-    .WithOrigins("http://localhost:4200", "http://localhost:4000")
-    .AllowAnyHeader()
-    .WithMethods("GET")));
+builder.Services.AddGoldPriceServices();
+builder.Services.AddAngularCors(AngularCorsPolicy);
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
@@ -22,9 +19,10 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
+// 2) Build the middleware pipeline. The order matters: a request goes through them from top to bottom.
+app.UseRequestLogging();
 app.UseSwagger();
 app.UseSwaggerUI();
-
 app.UseCors(AngularCorsPolicy);
 app.MapControllers();
 

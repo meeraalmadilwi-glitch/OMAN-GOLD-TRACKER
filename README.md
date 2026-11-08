@@ -133,7 +133,9 @@ Example `404` response (`GET /api/prices/99`):
 | `Controllers/` | `PricesController` with the HTTP endpoints |
 | `Models/` | `GoldPrice`, `GoldHistoryEntry` |
 | `Services/` | `IGoldPriceService` and `InMemoryGoldPriceService` (the demo data) |
-| `Program.cs` | Dependency injection, CORS for Angular (`localhost:4200` / `4000`), Swagger |
+| `Extensions/` | Extension methods: `AddGoldPriceServices()` (registers the service in the IoC container) and `AddAngularCors()` |
+| `Middleware/` | `RequestLoggingMiddleware`: logs every request (method, path, status, time) using `HttpContext` |
+| `Program.cs` | Registers the services, then builds the middleware pipeline: logging, Swagger, CORS, controllers |
 
 > The GitHub Pages workflow (`.github/workflows/pages.yml`) runs only when started manually, because the API is not hosted online. Run both projects locally as described above.
 
