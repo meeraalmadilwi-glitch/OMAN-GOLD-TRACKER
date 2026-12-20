@@ -12,7 +12,28 @@ Gold Project is a web app for tracking gold prices in Oman. It shows current gol
 - 30-day price history table (horizontal scroll on small screens)
 - Sticky header with navigation links (also on mobile), "last update" info bar under the hero
 - Light / dark mode toggle (saved in the browser; light is the default)
+- Editorial "private banking" design: ivory / champagne-gold palette, Amiri headlines with IBM Plex Sans Arabic body text, hairline borders, a dark summary panel in the calculator, and a 24K sparkline built from the API history
 - Fully responsive, Arabic RTL
+- Accessibility for everyone (see [Accessibility](#accessibility) below)
+
+## Accessibility
+
+The app is built so people with different abilities can use it (visual, hearing, motor and cognitive). It follows the WCAG 2.2 AA guidelines.
+
+| Need | What the app does |
+| --- | --- |
+| Keyboard only | A "skip to main content" link is the first thing reached with Tab. Every control works with the keyboard, and a thick, high-contrast focus ring is always visible. |
+| Screen readers | Proper landmarks (`header`, `nav`, `main`, `footer`) and one `h1` with a logical heading order. Every section is labelled. Decorative icons are hidden from assistive technology. |
+| Not relying on colour | Price changes are shown with an arrow, a sign **and** a spoken sentence ("ارتفاع عن اليوم السابق بمقدار ..."), not only green / red. |
+| Charts | The SVG chart has a text description (start, end, highest and lowest value) and a link to the daily table with the same data. |
+| Tables | The history table has a caption, column headers and a header for every row. The scrollable area can be reached with the keyboard. |
+| Forms | Every field has a label, errors are linked to the field with `aria-describedby`, and the calculator result is announced politely (`aria-live`). Pressing Enter in the form calculates. |
+| Low vision | Accessibility menu in the header: text size (100 / 115 / 130 / 150%), **high contrast** mode, and light / dark theme. Colours meet 4.5:1 contrast in all four modes (light, dark, and high contrast of each). Sizes use `rem`, so the layout adapts to the text size and the browser's own zoom. |
+| Motion sensitivity | "Reduce motion" option (also follows the system `prefers-reduced-motion` setting). |
+| Touch and motor | Buttons are at least 44 px tall. |
+| Remembered settings | The accessibility choices are saved in the browser (`localStorage`) and start from the system's `prefers-contrast` / `prefers-reduced-motion` preferences on the first visit. |
+
+Where the code lives: `src/app/services/accessibility.service.ts` (the settings), `src/app/components/accessibility-menu/` (the menu), and the global rules (focus ring, skip link, high-contrast colours, reduced motion) in `src/styles.css`.
 
 ## Prerequisites
 
@@ -157,8 +178,8 @@ Here's a quick overview of the main folders inside `src/app`:
 
 | Folder | Purpose |
 | --- | --- |
-| `components/` | UI components (header, gold price card, calculator, chart, price history) |
-| `services/` | Handles data fetching and business logic (e.g. `gold.service.ts`) |
+| `components/` | UI components (header, accessibility menu, gold price card, calculator, chart, price history) |
+| `services/` | Handles data fetching and business logic (`gold.service.ts`) and the accessibility settings (`accessibility.service.ts`) |
 | `models/` | TypeScript interfaces/types describing data shapes (e.g. `gold.model.ts`) |
 | `config/` | App settings such as the API address (`api.config.ts`) |
 

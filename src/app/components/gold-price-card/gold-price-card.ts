@@ -20,6 +20,11 @@ export class GoldPriceCard {
     return karatLabel(this.karat);
   }
 
+  // The size of the change without its sign (the direction is written in words for screen readers)
+  get absChange(): number {
+    return Math.abs(this.change ?? 0);
+  }
+
   // Purity of the karat, e.g. 18K -> 75%, 24K -> 99.9%
   get purity(): string {
     const value = parseInt(this.karat, 10);

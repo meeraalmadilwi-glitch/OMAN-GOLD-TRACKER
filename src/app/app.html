@@ -1,82 +1,124 @@
+﻿<a href="#main-content" class="skip-link">تخطّي إلى المحتوى الرئيسي</a>
+
+<!-- Screen readers: announces when the prices finish loading (or fail to load) -->
+<div class="sr-only" role="status" aria-live="polite">
+  @if (!isLoading && !hasError && goldPrices.length > 0) {
+    تم تحميل أسعار الذهب. آخر تحديث {{ lastUpdate }}.
+  }
+</div>
+
 <app-header />
 
-<main class="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+<main id="main-content" tabindex="-1" class="min-h-screen bg-[var(--bg)] text-[var(--text)] focus:outline-none">
 
-  <!-- Hero: deep red with Omani geometric pattern -->
-  <section dir="rtl" lang="ar" class="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
-    <div
-      class="relative overflow-hidden rounded-[28px] p-8 sm:p-12 text-[#fff4dc] shadow-xl"
-      style="background: linear-gradient(135deg, #5e0b10 0%, #8a1218 55%, #a4161a 100%);"
-    >
-      <div class="omani-pattern absolute inset-0 opacity-70 pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#e0ac45]/20 blur-3xl pointer-events-none"></div>
-      <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-l from-[#e0ac45] via-[#f6d98b] to-[#e0ac45]"></div>
+  <!-- Hero: editorial headline on the right, the 24K price card on the left -->
+  <section aria-labelledby="page-title">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 lg:pt-24 pb-12 sm:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-      <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7">
-          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 border border-[#e0ac45]/50 text-[#f6d98b] text-xs font-bold mb-5">
-            <span class="w-2 h-2 rounded-full bg-[#f6d98b] animate-pulse"></span>
-            تحديث يومي · سوق مسقط
-          </span>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-            سعر الذهب اليوم في <span class="text-[#f6d98b]">عُمان</span>
+        <div class="lg:col-span-7 text-center lg:text-right">
+          <div class="inline-flex items-center gap-2.5 text-xs font-medium tracking-wide text-[var(--gold)] mb-6">
+            <span class="w-8 h-px bg-[var(--gold)]/60" aria-hidden="true"></span>
+            <span>نشرة الأسعار اليومية • سلطنة عُمان</span>
+          </div>
+
+          <h1 id="page-title" class="text-5xl sm:text-6xl lg:text-[68px] font-bold leading-[1.2] mb-6">
+            سعر الذهب اليوم في
+            <span class="gold-ink">عُمان</span>
           </h1>
-          <p class="mt-4 text-base sm:text-lg text-[#fff4dc]/85 max-w-xl leading-relaxed">
+
+          <p class="text-base sm:text-lg font-light text-[var(--muted)] max-w-xl mx-auto lg:mx-0 leading-[1.9] mb-10">
             تابع أسعار الذهب بمختلف العيارات بالريال العُماني، واحسب قيمة مقتنياتك، وراقب حركة السوق خلال آخر ٣٠ يومًا.
           </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <a href="#calculator" class="t-btn-gold !rounded-full inline-flex items-center gap-3 px-7 min-h-12 text-sm">
+              <span>احسب قيمة ذهبك</span>
+              <span aria-hidden="true">←</span>
+            </a>
+            <a href="#trend" class="t-chip !text-sm !font-medium !text-[var(--text)] min-h-12 px-7 hover:border-[var(--gold)]">استعرض الرسم البياني</a>
+          </div>
         </div>
 
-        <!-- Featured 24K price -->
+        <!-- 24K card -->
         <div class="lg:col-span-5">
-          <div class="rounded-3xl bg-black/25 border border-[#e0ac45]/40 backdrop-blur-sm p-6 text-center">
-            <p class="text-sm font-bold text-[#f6d98b]">الذهب عيار 24 · الأنقى</p>
+          <div class="relative t-panel t-shadow p-8 sm:p-10">
+            <div class="absolute top-0 inset-x-10 h-px bg-gradient-to-l from-transparent via-[var(--gold)]/70 to-transparent" aria-hidden="true"></div>
+
+            <div class="flex items-center justify-between mb-10">
+              <div>
+                <div class="text-xs font-medium text-[var(--gold)] tracking-wide">المؤشر الرئيسي</div>
+                <div class="t-display text-2xl font-bold mt-0.5">عيار 24 — الأنقى</div>
+              </div>
+              <span class="t-num text-[0.6875rem] font-medium px-2.5 py-1 rounded-full bg-[var(--panel-2)] text-[var(--gold)] border border-[var(--line)]">99.9%</span>
+            </div>
+
             @if (featured; as gold) {
-              <p class="t-num text-5xl sm:text-6xl font-black mt-3 text-white">{{ gold.price.toFixed(3) }}</p>
-              <p class="text-sm mt-1 text-[#fff4dc]/80">ريال عُماني / جرام</p>
-              <p class="mt-3 inline-block t-num text-sm font-bold px-3 py-1 rounded-full bg-white/12" [class.text-[#7ee2b0]]="dailyChange('24K') >= 0" [class.text-[#ffb3b6]]="dailyChange('24K') < 0">
-                {{ dailyChange('24K') >= 0 ? '▲ +' : '▼ ' }}{{ dailyChange('24K').toFixed(3) }}
-              </p>
+              <div class="flex items-baseline gap-2.5" dir="ltr">
+                <span class="t-num text-5xl sm:text-[54px] font-semibold leading-none">{{ gold.price.toFixed(3) }}</span>
+                <span class="text-sm font-medium text-[var(--muted)]">ر.ع</span>
+              </div>
+              <div class="text-xs text-[var(--muted)] mt-2">السعر الصافي لكل جرام (ريال عُماني)</div>
+
+              <div class="flex items-center justify-between mt-7 mb-4">
+                <span class="t-num inline-flex items-center gap-1.5 text-xs font-semibold" [class.t-up]="dailyChange('24K') >= 0" [class.t-down]="dailyChange('24K') < 0">
+                  <span aria-hidden="true">{{ dailyChange('24K') >= 0 ? '▲ +' : '▼ ' }}{{ dailyChange('24K').toFixed(3) }}</span>
+                  <span class="sr-only">{{ dailyChange('24K') >= 0 ? 'ارتفاع' : 'انخفاض' }} عن اليوم السابق بمقدار {{ absChange('24K').toFixed(3) }} ريال عُماني</span>
+                  <span class="font-normal opacity-80" aria-hidden="true">ر.ع اليوم</span>
+                </span>
+                <span class="text-[0.6875rem] text-[var(--muted)]" aria-hidden="true">مسار 30 يومًا</span>
+              </div>
+
+              @if (sparkPoints) {
+                <div class="pt-4 border-t border-[var(--line)]" aria-hidden="true">
+                  <svg class="w-full h-14 overflow-visible text-[var(--gold)]" viewBox="0 0 280 56" fill="none" preserveAspectRatio="none">
+                    <polyline [attr.points]="sparkPoints" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+                  </svg>
+                </div>
+              }
             } @else {
-              <p class="t-num text-5xl font-black mt-3 text-white/50">—</p>
+              <p class="t-num text-5xl font-semibold text-[var(--muted)]">—</p>
             }
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Info bar -->
-    <div class="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
-      <div class="t-panel px-4 py-3">
-        <p class="t-label">آخر تحديث</p>
-        <p class="font-bold mt-0.5">{{ lastUpdate }}</p>
-      </div>
-      <div class="t-panel px-4 py-3">
-        <p class="t-label">السوق</p>
-        <p class="font-bold mt-0.5">مسقط، سلطنة عُمان</p>
-      </div>
-      <div class="t-panel px-4 py-3">
-        <p class="t-label">العملة</p>
-        <p class="font-bold mt-0.5">الريال العُماني (ر.ع)</p>
-      </div>
-      <div class="t-panel px-4 py-3">
-        <p class="t-label">الوحدة</p>
-        <p class="font-bold mt-0.5">لكل جرام · بيانات تجريبية</p>
-      </div>
+      <!-- Info strip: a list of label/value pairs -->
+      <dl class="mt-16 py-7 border-y border-[var(--line)] grid grid-cols-2 lg:grid-cols-4 gap-y-6 gap-x-4 lg:divide-x lg:divide-x-reverse divide-[var(--line)]">
+        <div class="text-center lg:text-right lg:pl-6">
+          <dt class="text-[0.6875rem] font-medium text-[var(--muted)] mb-1">آخر تحديث</dt>
+          <dd class="text-sm font-semibold">{{ lastUpdate }}</dd>
+        </div>
+        <div class="text-center lg:text-right lg:px-6">
+          <dt class="text-[0.6875rem] font-medium text-[var(--muted)] mb-1">السوق</dt>
+          <dd class="text-sm font-semibold">مسقط، سلطنة عُمان</dd>
+        </div>
+        <div class="text-center lg:text-right lg:px-6">
+          <dt class="text-[0.6875rem] font-medium text-[var(--muted)] mb-1">العملة</dt>
+          <dd class="text-sm font-semibold">الريال العُماني (ر.ع)</dd>
+        </div>
+        <div class="text-center lg:text-right lg:pr-6">
+          <dt class="text-[0.6875rem] font-medium text-[var(--muted)] mb-1">الوحدة</dt>
+          <dd class="text-sm font-semibold">لكل جرام • بيانات تجريبية</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 space-y-14">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
 
-    <!-- Today's gold prices -->
-    <section id="today-prices" class="scroll-mt-28">
-      <div class="flex items-center gap-3 mb-1">
-        <span class="omani-diamond"></span>
-        <h2 class="text-2xl sm:text-3xl font-bold">متوسط أسعار الذهب اليوم</h2>
+    <!-- Today's gold prices: one surface divided by hairlines -->
+    <section id="today-prices" aria-labelledby="today-prices-title" class="py-16 sm:py-20 scroll-mt-28">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <div class="text-xs font-medium text-[var(--gold)] tracking-wide mb-2" aria-hidden="true">01 — أسعار العيارات</div>
+          <h2 id="today-prices-title" class="text-3xl sm:text-4xl font-bold">متوسط أسعار الذهب اليوم</h2>
+        </div>
+        <p class="text-sm text-[var(--muted)]">الأسعار الصافية بالريال العُماني لكل جرام</p>
       </div>
-      <p class="text-sm text-[var(--muted)] mb-6 pr-6">الأسعار الصافية لمختلف العيارات بالريال العُماني لكل جرام</p>
 
       @if (isLoading) {
-        <div class="t-panel p-8 text-center text-[var(--muted)]">جارٍ تحميل الأسعار من الخادم...</div>
+        <div role="status" class="t-panel p-8 text-center text-[var(--muted)]">جارٍ تحميل الأسعار من الخادم...</div>
       } @else if (hasError) {
         <div role="alert" class="t-panel p-8 text-center t-down">
           تعذّر الاتصال بالخادم. تأكد من تشغيل الـ API ثم أعد تحميل الصفحة.
@@ -84,7 +126,7 @@
       } @else if (goldPrices.length === 0) {
         <div class="t-panel p-8 text-center text-[var(--muted)]">لا توجد أسعار ذهب متاحة حاليًا.</div>
       } @else {
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="t-panel t-shadow overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--line)] [&>app-gold-price-card]:block [&>app-gold-price-card]:bg-[var(--panel)]">
           @for (gold of goldPrices; track gold.karat) {
             <app-gold-price-card
               [karat]="gold.karat"
@@ -99,65 +141,56 @@
     </section>
 
     <!-- Gold calculator -->
-    <section id="calculator" class="scroll-mt-28">
-      <div class="flex items-center gap-3 mb-1">
-        <span class="omani-diamond"></span>
-        <h2 class="text-2xl sm:text-3xl font-bold">حاسبة قيمة الذهب</h2>
+    <section id="calculator" aria-labelledby="calculator-title" class="py-16 sm:py-20 scroll-mt-28">
+      <div class="mb-10">
+        <div class="text-xs font-medium text-[var(--gold)] tracking-wide mb-2" aria-hidden="true">02 — الحاسبة الذكية</div>
+        <h2 id="calculator-title" class="text-3xl sm:text-4xl font-bold">حاسبة قيمة الذهب</h2>
+        <p class="text-sm text-[var(--muted)] mt-1.5">اختر العيار والوزن لمعرفة القيمة التقديرية بالريال العُماني</p>
       </div>
-      <p class="text-sm text-[var(--muted)] mb-6 pr-6">احسب القيمة الإجمالية لمقتنياتك بحسب العيار والوزن بالجرام</p>
       <app-gold-calculator [goldPrices]="goldPrices" />
     </section>
 
     <!-- 30-day trend -->
-    <section id="trend" class="scroll-mt-28">
-      <div class="flex items-center gap-3 mb-1">
-        <span class="omani-diamond"></span>
-        <h2 class="text-2xl sm:text-3xl font-bold">حركة الأسعار البيانية</h2>
+    <section id="trend" aria-labelledby="trend-title" class="py-16 sm:py-20 scroll-mt-28">
+      <div class="mb-10">
+        <div class="text-xs font-medium text-[var(--gold)] tracking-wide mb-2" aria-hidden="true">03 — التحليل البياني</div>
+        <h2 id="trend-title" class="text-3xl sm:text-4xl font-bold">حركة الأسعار خلال 30 يومًا</h2>
+        <p class="text-sm text-[var(--muted)] mt-1.5">تتبع الصعود والانخفاض خلال آخر 30 يومًا</p>
       </div>
-      <p class="text-sm text-[var(--muted)] mb-6 pr-6">تتبع الصعود والانخفاض خلال آخر 30 يومًا</p>
       <app-gold-price-chart [history]="goldHistory" />
     </section>
 
     <!-- Price history table -->
-    <section id="history" class="scroll-mt-28">
-      <div class="flex items-center gap-3 mb-1">
-        <span class="omani-diamond"></span>
-        <h2 class="text-2xl sm:text-3xl font-bold">سجل الأسعار التاريخي</h2>
+    <section id="history" aria-labelledby="history-title" class="py-16 sm:py-20 scroll-mt-28">
+      <div class="mb-10">
+        <div class="text-xs font-medium text-[var(--gold)] tracking-wide mb-2" aria-hidden="true">04 — الأرشيف</div>
+        <h2 id="history-title" class="text-3xl sm:text-4xl font-bold">السجل التاريخي للأسعار</h2>
+        <p class="text-sm text-[var(--muted)] mt-1.5">الأرشيف المفصل للأسعار اليومية بالريال العُماني</p>
       </div>
-      <p class="text-sm text-[var(--muted)] mb-6 pr-6">الأرشيف المفصل للأسعار اليومية بالريال العُماني</p>
       <app-price-history [history]="goldHistory" />
     </section>
 
   </div>
 </main>
 
-<footer class="bg-[var(--panel)] border-t border-[var(--line)]">
-  <div class="omani-stripe"></div>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-5">
-
+<footer class="border-t border-[var(--line)]">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
     <div class="flex items-center gap-3">
-      <img src="gold.jpg" alt="Logo" class="w-10 h-10 rounded-full object-cover border-2 border-[var(--gold)]/60" />
-      <div>
-        <p class="t-display font-bold text-base">لوحة أسعار الذهب في عُمان</p>
-        <p class="text-xs text-[var(--muted)]">أداة متابعة وتحليل أسعار الذهب في السلطنة</p>
-      </div>
+      <span class="t-display text-lg font-bold">الذهب العُماني</span>
+      <span class="text-[var(--gold)]/50" aria-hidden="true">|</span>
+      <span class="text-xs text-[var(--muted)]">© 2026 · أداة متابعة أسعار الذهب في السلطنة</span>
     </div>
-
-    <!-- Copyright & credits -->
-    <div class="text-center md:text-left text-xs text-[var(--muted)]">
-      <p>© 2026 الذهب العُماني. جميع الحقوق محفوظة.</p>
-      <p class="mt-1">
-        تصميم وتطوير:
-        <a
-          href="https://github.com/meeraalmadilwi-glitch"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-bold text-[var(--gold)] hover:underline underline-offset-4 ml-1"
-        >
-          Mira Almadilwi (meeraalmadilwi-glitch)
-        </a>
-      </p>
-    </div>
-
+    <p class="text-xs text-[var(--muted)]">
+      تصميم وتطوير:
+      <a
+        href="https://github.com/meeraalmadilwi-glitch"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-[var(--text)] underline underline-offset-4 ml-1"
+      >
+        Mira Almadilwi (meeraalmadilwi-glitch)<span class="sr-only"> (يفتح في نافذة جديدة)</span>
+      </a>
+      · البيانات المعروضة تجريبية
+    </p>
   </div>
 </footer>

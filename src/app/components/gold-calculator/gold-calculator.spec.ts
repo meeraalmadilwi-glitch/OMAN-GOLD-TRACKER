@@ -141,4 +141,38 @@ describe('GoldCalculator', () => {
     await ui.calculate();
     expect(ui.text()).toContain('117.750 ريال عُماني');
   });
+
+  describe('accessibility', () => {
+    it('links the weight field to its error message only while there is an error', async () => {
+      const ui = await setup();
+      const input = ui.root.querySelector('#grams') as HTMLInputElement;
+
+      expect(input.getAttribute('aria-describedby')).toBeNull();
+      expect(input.getAttribute('aria-invalid')).toBe('false');
+
+      await ui.type('0');
+      expect(input.getAttribute('aria-describedby')).toBe('grams-error');
+      expect(input.getAttribute('aria-invalid')).toBe('true');
+      expect(ui.root.querySelector('#grams-error')).not.toBeNull();
+    });
+
+    it('calculates when the form is submitted, as Enter does in the weight field', async () => {
+      const ui = await setup();
+      (ui.root.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit'));
+      await ui.fixture.whenStable();
+      ui.fixture.detectChanges();
+
+      expect(ui.component.hasCalculated).toBe(true);
+      expect(ui.text()).toContain('471.000 ريال عُماني');
+    });
+
+    it('announces the result: the result area is a live region that is always on the page', async () => {
+      const ui = await setup();
+      const live = ui.root.querySelector('[role="status"]');
+
+      expect(live).not.toBeNull();
+      await ui.calculate();
+      expect(live?.textContent).toContain('471.000');
+    });
+  });
 });

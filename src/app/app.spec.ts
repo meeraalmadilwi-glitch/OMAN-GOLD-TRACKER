@@ -50,4 +50,48 @@ describe('App', () => {
     expect(fixture.componentInstance.hasError).toBe(true);
     expect((fixture.nativeElement as HTMLElement).querySelector('[role="alert"]')).not.toBeNull();
   });
+
+  describe('accessibility', () => {
+    it('has a skip link that jumps to the main content', async () => {
+      const fixture = TestBed.createComponent(App);
+      await fixture.whenStable();
+      const root = fixture.nativeElement as HTMLElement;
+
+      const skip = root.querySelector('a.skip-link');
+      expect(skip?.getAttribute('href')).toBe('#main-content');
+      const main = root.querySelector('main');
+      expect(main?.id).toBe('main-content');
+      expect(main?.getAttribute('tabindex')).toBe('-1'); // so the focus can move there
+    });
+
+    it('has one h1, and every section is named by its own heading', async () => {
+      const fixture = TestBed.createComponent(App);
+      await fixture.whenStable();
+      const root = fixture.nativeElement as HTMLElement;
+
+      expect(root.querySelectorAll('h1').length).toBe(1);
+      const sections = Array.from(root.querySelectorAll('main section[aria-labelledby]'));
+      expect(sections.length).toBe(5);
+      for (const section of sections) {
+        const heading = root.querySelector('#' + section.getAttribute('aria-labelledby'));
+        expect(heading?.textContent?.trim()).toBeTruthy();
+      }
+    });
+
+    it('announces once the prices have loaded, and writes price changes in words', async () => {
+      const fixture = TestBed.createComponent(App);
+      http.expectOne(`${API_BASE_URL}/prices`).flush([{ karat: 24, pricePerGram: 53.84, currency: 'OMR' }]);
+      http.expectOne(`${API_BASE_URL}/prices/history`).flush([
+        { date: '2026-09-21', price18K: 1, price21K: 1, price22K: 1, price24K: 53.75 },
+        { date: '2026-09-22', price18K: 1, price21K: 1, price22K: 1, price24K: 53.84 },
+      ]);
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const root = fixture.nativeElement as HTMLElement;
+
+      expect(root.querySelector('.sr-only[role="status"]')?.textContent).toContain('تم تحميل أسعار الذهب');
+      // the ▲ arrow is hidden from screen readers; the sentence says the same in words
+      expect(root.textContent).toContain('ارتفاع عن اليوم السابق بمقدار 0.090');
+    });
+  });
 });

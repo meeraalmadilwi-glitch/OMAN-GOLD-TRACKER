@@ -71,6 +71,17 @@ export class App {
     return last - previous;
   }
 
+  // Points of the small 24K line in the hero card, scaled to a 280 x 56 box (empty when there is no history)
+  get sparkPoints(): string {
+    const values = this.goldHistory.map((day) => day.price24k);
+    if (values.length < 2) return '';
+    const min = Math.min(...values);
+    const range = Math.max(...values) - min || 1;
+    return values
+      .map((value, i) => `${((i / (values.length - 1)) * 280).toFixed(1)},${(50 - ((value - min) / range) * 44).toFixed(1)}`)
+      .join(' ');
+  }
+
   absChange(karat: string): number {
     return Math.abs(this.dailyChange(karat));
   }

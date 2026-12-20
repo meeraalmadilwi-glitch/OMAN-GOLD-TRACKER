@@ -69,6 +69,17 @@ export class GoldPriceChart {
     return '→';
   }
 
+  // A sentence that tells screen reader users what the picture shows
+  get chartDescription(): string {
+    if (!this.history.length) return 'لا توجد بيانات للرسم البياني';
+    const first = this.selectedPrices[0];
+    return (
+      `رسم بياني لسعر ${karatLabel(this.selectedKarat)} خلال آخر ${this.history.length} يومًا. ` +
+      `بدأ من ${first.toFixed(3)} في ${this.firstDate} وانتهى عند ${this.currentPrice.toFixed(3)} في ${this.lastDate}. ` +
+      `أعلى سعر ${this.highestPrice.toFixed(3)} وأدنى سعر ${this.lowestPrice.toFixed(3)} ريال عُماني للجرام.`
+    );
+  }
+
   // Turns the 30 prices into "x,y" pairs that an SVG polyline can draw
   get chartPoints(): string {
     const prices = this.selectedPrices;

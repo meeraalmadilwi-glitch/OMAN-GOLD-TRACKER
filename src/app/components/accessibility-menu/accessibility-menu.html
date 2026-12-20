@@ -1,0 +1,53 @@
+<div class="relative">
+  <button
+    #toggleButton
+    type="button"
+    class="t-icon-btn"
+    aria-label="خيارات إمكانية الوصول"
+    [attr.aria-controls]="isOpen() ? 'a11y-panel' : null"
+    [attr.aria-expanded]="isOpen()"
+    (click)="toggle()"
+  >
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+      <circle cx="12" cy="4.5" r="2.2" />
+      <path d="M4 8.2c0-.6.5-1 1-1h14c.6 0 1 .5 1 1s-.5 1-1 1h-5.2v3.4l2.3 6.6c.2.6-.1 1.2-.7 1.4-.6.2-1.2-.1-1.4-.7L12 15.6l-1.9 4.3c-.2.6-.8.9-1.4.7-.6-.2-.9-.8-.7-1.4l2.3-6.6V9.2H5c-.5 0-1-.4-1-1z" />
+    </svg>
+  </button>
+
+  @if (isOpen()) {
+    <div
+      id="a11y-panel"
+      role="group"
+      aria-labelledby="a11y-title"
+      class="a11y-panel t-panel"
+    >
+      <p id="a11y-title" class="t-display font-bold text-base mb-3">إمكانية الوصول</p>
+
+      <!-- Text size -->
+      <p class="t-label mb-2" id="a11y-size-label">حجم النص</p>
+      <div class="flex items-center gap-2" role="group" aria-labelledby="a11y-size-label">
+        <button type="button" class="a11y-btn" (click)="a11y.decreaseFont()" [disabled]="!a11y.canDecrease" aria-label="تصغير النص">
+          <span aria-hidden="true">أ-</span>
+        </button>
+        <span class="t-num flex-1 text-center font-bold" role="status">{{ a11y.fontScale() }}%</span>
+        <button type="button" class="a11y-btn" (click)="a11y.increaseFont()" [disabled]="!a11y.canIncrease" aria-label="تكبير النص">
+          <span aria-hidden="true">أ+</span>
+        </button>
+      </div>
+
+      <!-- Switches -->
+      <div class="mt-4 space-y-2">
+        <button type="button" class="a11y-switch" role="switch" [attr.aria-checked]="a11y.highContrast()" (click)="a11y.toggleHighContrast()">
+          <span>تباين عالٍ</span>
+          <span class="a11y-switch-state" aria-hidden="true">{{ a11y.highContrast() ? 'مفعّل' : 'متوقف' }}</span>
+        </button>
+        <button type="button" class="a11y-switch" role="switch" [attr.aria-checked]="a11y.reduceMotion()" (click)="a11y.toggleReduceMotion()">
+          <span>تقليل الحركة</span>
+          <span class="a11y-switch-state" aria-hidden="true">{{ a11y.reduceMotion() ? 'مفعّل' : 'متوقف' }}</span>
+        </button>
+      </div>
+
+      <button type="button" class="a11y-reset" (click)="a11y.reset()">إعادة الضبط</button>
+    </div>
+  }
+</div>

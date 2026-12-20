@@ -1,0 +1,72 @@
+/* The panel opens under the header button; on small screens it keeps inside the viewport */
+.a11y-panel {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  inset-inline-end: 0;
+  width: min(18rem, calc(100vw - 2rem));
+  padding: 1rem;
+  z-index: 60;
+  box-shadow: 0 18px 40px -16px rgba(40, 20, 5, 0.45);
+}
+
+.a11y-btn {
+  min-width: 3rem;
+  min-height: 2.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font-weight: 800;
+  cursor: pointer;
+}
+.a11y-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+.a11y-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.a11y-switch {
+  display: flex;
+  width: 100%;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+.a11y-switch[aria-checked='true'] {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+.a11y-switch-state {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.a11y-switch[aria-checked='true'] .a11y-switch-state {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.a11y-reset {
+  margin-top: 1rem;
+  width: 100%;
+  min-height: 2.5rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.a11y-reset:hover {
+  color: var(--text);
+}

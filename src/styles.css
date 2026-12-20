@@ -1,48 +1,156 @@
-@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Reem+Kufi:wght@500;600;700&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
 @import 'tailwindcss';
 
 /* Class-based dark mode: the .dark class is set on <html> by ThemeService */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Omani-inspired design tokens: flag red and green, frankincense cream, gold */
+/* Design tokens: a calm, light, minimal palette with one gold accent */
 :root {
-  --bg: #faf5ea;
+  --bg: #faf8f5;
   --panel: #ffffff;
-  --panel-2: #f6eedd;
-  --line: #e8dcc2;
-  --text: #2a1a10;
-  --muted: #7a6650;
-  --gold: #a8741a;
-  --gold-soft: rgba(184, 134, 11, 0.12);
+  --panel-2: #f4efe4;
+  --line: #e6e2d9;
+  --text: #141413;
+  --muted: #575249;
+  /* Gold accent: text in this colour keeps a contrast of at least 4.5:1 on the light backgrounds */
+  --gold: #7e622b;
+  --gold-soft: rgba(184, 134, 11, 0.1);
   --red: #a4161a;
   --green: #1d6b46;
-  --up: #1d7a4e;
+  --up: #1b4332;
   --down: #c0272d;
-  --font-display: 'Reem Kufi', 'Tajawal', sans-serif;
-  --font-num: 'Tajawal', sans-serif;
-  --radius: 18px;
+  --focus: #0b57d0;
+  /* Text colour for anything drawn on a solid gold background */
+  --on-gold: #ffffff;
+  /* "Ink": the solid dark colour used for primary buttons, with its text colour */
+  --ink: #141413;
+  --on-ink: #faf8f5;
+  --font-display: 'Amiri', Georgia, serif;
+  --font-num: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+  --radius: 24px;
 }
 
 .dark {
-  --bg: #17100b;
-  --panel: #211710;
-  --panel-2: #2a1e15;
-  --line: #3b2c1f;
-  --text: #f4e9d6;
-  --muted: #b09a7c;
-  --gold: #e0ac45;
-  --gold-soft: rgba(224, 172, 69, 0.13);
+  --bg: #0c0d10;
+  --panel: #13151a;
+  --panel-2: #1b1d23;
+  --line: #2a2a24;
+  --text: #f3efe6;
+  --muted: #a9a296;
+  --gold: #d4af37;
+  --gold-soft: rgba(224, 172, 69, 0.12);
   --red: #d9383d;
   --green: #35a371;
-  --up: #3dbb86;
+  --up: #52b788;
   --down: #ef5a5f;
+  --focus: #8ab4ff;
+  --on-gold: #17100b;
+  --ink: #f3efe6;
+  --on-ink: #0c0d10;
+}
+
+/* High contrast option (header menu, or the operating system setting): pure black on white, strong borders */
+.hc {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #ffffff;
+  --line: #000000;
+  --text: #000000;
+  --muted: #1a1a1a;
+  --gold: #5c3a00;
+  --gold-soft: rgba(0, 0, 0, 0.07);
+  --up: #004d24;
+  --down: #8f0000;
+  --focus: #0033cc;
+  --ink: #000000;
+  --on-ink: #ffffff;
+}
+.dark.hc {
+  --bg: #000000;
+  --panel: #000000;
+  --panel-2: #0d0d0d;
+  --line: #ffffff;
+  --text: #ffffff;
+  --muted: #f0f0f0;
+  --gold: #ffd166;
+  --gold-soft: rgba(255, 255, 255, 0.12);
+  --up: #5df0a0;
+  --down: #ff9a9a;
+  --focus: #ffe066;
+  --on-gold: #000000;
+  --ink: #ffffff;
+  --on-ink: #000000;
+}
+.hc .t-panel,
+.hc .t-input,
+.hc .t-icon-btn,
+.hc .t-chip,
+.hc .a11y-btn,
+.hc .a11y-switch {
+  border-width: 2px;
+}
+.hc a {
+  text-decoration: underline;
+}
+
+/* The page scrolls under the sticky header: keep focused elements and anchor targets visible */
+html {
+  scroll-padding-top: 7rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Reduced motion: the operating system setting, or the switch in the accessibility menu */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Keyboard focus: a clear ring on every control, never removed */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.7rem 1.2rem;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 700;
+  transform: translateY(-250%);
+}
+.skip-link:focus {
+  transform: none;
 }
 
 body {
-  font-family: 'Tajawal', sans-serif;
+  font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
   background-color: var(--bg);
   color: var(--text);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -60,35 +168,23 @@ h2,
   unicode-bidi: isolate;
 }
 
-/* Geometric eight-point star pattern, used as a subtle Omani motif */
-.omani-pattern {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23e0ac45' stroke-width='1' opacity='.4'%3E%3Crect x='12' y='12' width='32' height='32'/%3E%3Crect x='12' y='12' width='32' height='32' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-/* Thin stripe in the colours of the Omani flag */
-.omani-stripe {
-  height: 4px;
-  background: linear-gradient(90deg, var(--green) 0 33.3%, #ffffff 33.3% 66.6%, var(--red) 66.6% 100%);
-}
-
-/* Small gold diamond divider next to section titles */
-.omani-diamond {
-  width: 10px;
-  height: 10px;
-  background: var(--gold);
-  transform: rotate(45deg);
-  flex-shrink: 0;
+/* Section header: small gold eyebrow, big title, quiet description */
+.t-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold);
 }
 
 .t-panel {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: 0 6px 24px -14px rgba(90, 50, 10, 0.25);
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 .t-panel:hover {
-  border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
+  border-color: color-mix(in srgb, var(--text) 22%, var(--line));
 }
 
 .t-panel-head {
@@ -96,19 +192,32 @@ h2,
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.85rem 1.25rem;
+  padding: 1rem 1.5rem;
   border-bottom: 1px solid var(--line);
-  background: var(--panel-2);
-  border-radius: var(--radius) var(--radius) 0 0;
-  font-size: 0.85rem;
-  font-weight: 800;
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--text);
 }
 
 .t-label {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 500;
   color: var(--muted);
+}
+
+/* Small rounded tag */
+.t-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .t-up {
@@ -120,30 +229,62 @@ h2,
 
 .t-input {
   width: 100%;
-  background: var(--panel-2);
+  background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 14px;
   color: var(--text);
-  padding: 0.75rem 1rem;
-  font-weight: 700;
+  padding: 0.85rem 1rem;
+  font-weight: 500;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
+.t-input:hover {
+  border-color: color-mix(in srgb, var(--text) 30%, var(--line));
+}
 .t-input:focus {
-  outline: none;
-  border-color: var(--gold);
-  box-shadow: 0 0 0 2px var(--gold-soft);
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px var(--gold-soft);
 }
 
+/* Round header buttons (theme, accessibility): 44px, big enough to tap */
+.t-icon-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.t-icon-btn:hover {
+  border-color: var(--text);
+  background: var(--panel-2);
+}
+
+.t-nav-link {
+  padding: 0.6rem 1rem;
+  border-radius: 9999px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.t-nav-link:hover {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+/* Primary button: solid ink, no gradients */
 .t-btn-gold {
-  background: linear-gradient(135deg, var(--red), #7d0f14);
-  color: #fff7e6;
-  font-weight: 800;
-  border-radius: 12px;
-  box-shadow: 0 8px 18px -8px rgba(164, 22, 26, 0.6);
-  transition: filter 0.15s ease, transform 0.1s ease;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 600;
+  border-radius: 14px;
+  transition: opacity 0.15s ease, transform 0.1s ease;
 }
 .t-btn-gold:hover:not(:disabled) {
-  filter: brightness(1.12);
+  opacity: 0.88;
 }
 .t-btn-gold:active:not(:disabled) {
   transform: scale(0.99);
@@ -162,5 +303,74 @@ h2,
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Soft shadows, as on the reference design (lighter in light mode, deeper in dark mode) */
+.t-shadow {
+  box-shadow: 0 20px 50px -28px rgba(20, 20, 19, 0.12);
+}
+.dark .t-shadow {
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.72);
+}
+.hc .t-shadow {
+  box-shadow: none;
+}
+
+/* Gold gradient on the one highlighted word of the title (solid gold in high contrast) */
+.gold-ink {
+  background: linear-gradient(125deg, #6e5322 0%, #7e622b 48%, #8f6f2f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--gold);
+}
+.dark .gold-ink {
+  background: linear-gradient(125deg, #e8cfa0 0%, #d4af37 52%, #c9a43a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hc .gold-ink {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Quiet link underline that grows on hover */
+.t-nav-link {
+  position: relative;
+  background: none !important;
+}
+.t-nav-link::after {
+  content: '';
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: 0.35rem;
+  height: 1px;
   background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.t-nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* The dark "luxury" summary panel of the calculator (dark in both themes, like the reference) */
+.t-dark-panel {
+  background: #121316;
+  color: #f5f1e8;
+}
+.dark .t-dark-panel {
+  background: #090a0c;
+}
+.t-dark-panel .t-dim {
+  color: #b7b1a5;
+}
+.t-dark-panel .t-accent {
+  color: #d4af37;
+}
+.hc .t-dark-panel {
+  background: #000;
+  border-inline-start: 2px solid var(--line);
 }
